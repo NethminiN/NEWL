@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ABC Consultancy</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 2rem; }
+        header a { margin-right: 1rem; }
+        table { border-collapse: collapse; width: 100%; margin-top: 1rem; }
+        th, td { border: 1px solid #ccc; padding: 8px; }
+        th { background: #eee; }
+        .btn { padding: 8px 12px; background: #28a745; color: white; text-decoration: none; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'funding' %}">Funding</a>
+    </header>
+    <hr>
+    {% block content %}{% endblock %}
+</body>
+</html>

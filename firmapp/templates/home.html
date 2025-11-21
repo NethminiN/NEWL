@@ -1,0 +1,34 @@
+{% extends "firmapp/base.html" %}
+{% block content %}
+<h2>ABChome</h2>
+<p>ABC Consultancy is a three-member firm specializing in tech strategy, system design, and secure cloud deployments.</p>
+
+<h3>Record Investment</h3>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_table }}
+    <button type="submit" class="btn">Record Investment</button>
+</form>
+
+<h3>Share Capital of ABC company</h3>
+<table>
+    <tr>
+        <th>Member Name</th>
+        <th>CPM</th>
+        <th>Total Investment</th>
+    </tr>
+    {% for m in member_totals %}
+    <tr>
+        <td><a href="{% url 'member_history' m.id %}">{{ m.name }}</a></td>
+        <td>{{ m.cpm }}</td>
+        <td>{{ m.total|default:"0.00" }}</td>
+    </tr>
+    {% endfor %}
+    <tr>
+        <td></td>
+        <td><strong>Total investment</strong></td>
+        <td><strong>{{ grand_total }}</strong></td>
+    </tr>
+</table>
+<p><strong>Total Investment:</strong> {{ grand_total }}</p>
+{% endblock %}
